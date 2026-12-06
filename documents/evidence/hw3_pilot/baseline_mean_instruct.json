@@ -1,0 +1,149 @@
+{
+  "timestamp_utc": "2026-12-06T10:18:59.454486+00:00",
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "ollama_base_url": "http://127.0.0.1:11434",
+  "num_ctx": 4096,
+  "temperature": 0,
+  "reasoning_requested": false,
+  "experiment_mode": "baseline",
+  "dataset_filename": "sample_sales.csv",
+  "question": "請計算 Revenue 欄位的平均值。",
+  "schema": {
+    "source_id": "dataset",
+    "row_count": 14,
+    "column_count": 5,
+    "columns": [
+      {
+        "name": "OrderID",
+        "dtype": "int64",
+        "missing_count": 0
+      },
+      {
+        "name": "Category",
+        "dtype": "object",
+        "missing_count": 0
+      },
+      {
+        "name": "Region",
+        "dtype": "object",
+        "missing_count": 0
+      },
+      {
+        "name": "Revenue",
+        "dtype": "int64",
+        "missing_count": 0
+      },
+      {
+        "name": "Quantity",
+        "dtype": "int64",
+        "missing_count": 0
+      }
+    ],
+    "sample_rows": [
+      {
+        "OrderID": 1,
+        "Category": "Food",
+        "Region": "North",
+        "Revenue": 500,
+        "Quantity": 2
+      },
+      {
+        "OrderID": 2,
+        "Category": "Tech",
+        "Region": "South",
+        "Revenue": 1200,
+        "Quantity": 1
+      },
+      {
+        "OrderID": 3,
+        "Category": "Food",
+        "Region": "South",
+        "Revenue": 300,
+        "Quantity": 3
+      }
+    ]
+  },
+  "plan": "1. 確認 Revenue 欄位存在且為數值型別。  \n2. 驗證 Revenue 欄位無遺失值。  \n3. 選取 Revenue 欄位的所有值作為計算平均值的資料。  \n4. 執行平均值計算。  \n5. 返回結果。",
+  "status": "completed",
+  "answer": "Revenue 欄位的平均值為 807.14（基於所有 14 筆資料，計算條件為欄位型態為數值且無遺失值）。",
+  "tool_executions": 1,
+  "successful_tools": 1,
+  "failed_tools": 0,
+  "elapsed_seconds": 19.9413,
+  "trace_version": 2,
+  "llm_request_attempts": 3,
+  "llm_retries": 0,
+  "llm_elapsed_seconds": 17.7346,
+  "tool_elapsed_seconds": 0.004,
+  "trace": [
+    {
+      "event": "llm_call",
+      "stage": "planner",
+      "attempt": 1,
+      "status": "success",
+      "elapsed_seconds": 10.7692
+    },
+    {
+      "event": "plan",
+      "summary": "1. 確認 Revenue 欄位存在且為數值型別。  \n2. 驗證 Revenue 欄位無遺失值。  \n3. 選取 Revenue 欄位的所有值作為計算平均值的資料。  \n4. 執行平均值計算。  \n5. 返回結果。"
+    },
+    {
+      "event": "llm_call",
+      "stage": "decision",
+      "attempt": 1,
+      "status": "success",
+      "elapsed_seconds": 3.824
+    },
+    {
+      "event": "decision",
+      "actions": [
+        {
+          "tool": "calculate_statistics",
+          "args": {
+            "column": "Revenue",
+            "operation": "mean",
+            "source_id": "dataset"
+          }
+        }
+      ],
+      "action_type": "tool_call"
+    },
+    {
+      "event": "observation",
+      "tool": "calculate_statistics",
+      "args": {
+        "column": "Revenue",
+        "operation": "mean",
+        "source_id": "dataset"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "source_id": "dataset",
+          "column": "Revenue",
+          "operation": "mean",
+          "value": 807.1428571428571,
+          "valid_count": 14
+        }
+      },
+      "elapsed_seconds": 0.004
+    },
+    {
+      "event": "llm_call",
+      "stage": "decision",
+      "attempt": 1,
+      "status": "success",
+      "elapsed_seconds": 3.1414
+    },
+    {
+      "event": "decision",
+      "actions": [],
+      "action_type": "respond"
+    },
+    {
+      "event": "final",
+      "status": "completed"
+    }
+  ]
+}

@@ -114,6 +114,11 @@ class DatasetStore:
         self._tables[result_id] = data.copy(deep=True)
         return result_id
 
+    def registry(self) -> dict[str, dict[str, Any]]:
+        """Compact, live schema for every current source (no sample values)."""
+        return {sid: {"columns": list(map(str, table.columns)),
+                      "rows": len(table)} for sid, table in self._tables.items()}
+
     def schema(self, source_id: str = "dataset") -> dict[str, Any]:
         data = self.table(source_id)
         return {

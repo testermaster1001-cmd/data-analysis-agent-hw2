@@ -15,6 +15,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt \
 
 COPY src/ /app/src/
 COPY data/ /app/data/
+COPY scripts/ /app/scripts/
 
 USER app
 ENTRYPOINT ["python", "-m", "src.main"]

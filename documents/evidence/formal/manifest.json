@@ -1,0 +1,26 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "temperature": 0,
+  "num_predict": 512,
+  "max_tool_calls": 8,
+  "timeout": 90.0,
+  "retries": 0,
+  "cases": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "modes": [
+    "baseline",
+    "enhanced"
+  ],
+  "note": "Real local inference. Scores are provisional; inspect review.csv."
+}

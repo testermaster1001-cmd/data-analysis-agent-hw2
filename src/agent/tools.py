@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Literal
 
 from langchain_core.tools import StructuredTool
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 
 from src.data import operations
 from src.data.store import DatasetStore
@@ -39,7 +39,7 @@ class RankArgs(InspectArgs):
     top_n: int = Field(default=5, ge=1, le=50, description="最多回傳的排序筆數")
 
 
-def build_tools(store: DatasetStore) -> list[StructuredTool]:
+def build_tools(store: DatasetStore, *, explicit_source: bool = False) -> list[StructuredTool]:
     """Return tools scoped to one run; no global DataFrame or file-system access."""
 
     def inspect_dataset(source_id: str = "dataset") -> dict:
@@ -72,6 +72,10 @@ def build_tools(store: DatasetStore) -> list[StructuredTool]:
         ),
         (sort_and_rank, RankArgs, "對指定來源的欄位排序並取前 N 筆；可接續聚合或篩選的 result_id。"),
     ]
+    if explicit_source:
+        specs = [(func, create_model(arguments.__name__ + "Explicit", __base__=arguments,
+                                      source_id=(str, Field(description="必填：dataset 或實際 result_id"))),
+                  desc) for func, arguments, desc in specs]
     return [
         StructuredTool.from_function(func=func, name=func.__name__, description=desc, args_schema=arguments)
         for func, arguments, desc in specs

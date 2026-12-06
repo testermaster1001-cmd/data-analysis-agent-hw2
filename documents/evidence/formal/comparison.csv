@@ -1,0 +1,69 @@
+﻿case_id,mode,status,task_match,numeric_matches,subtask_matches,expected_count,tool_calls,tool_success,llm_calls,latency_s,reflection_rounds,answer
+T01,baseline,completed,1,1,1,1,1,1,3,20.7676,0,Revenue 欄位的平均值為 807.14（基於全部 14 筆資料，有效值計數為 14）。此結果由工具 `calculate_statistics` 執行，欄位名稱與 Schema 完全一致，且無缺失值。
+T01,enhanced,completed,1,1,1,1,1,1,4,14.2634,1,Revenue 欄位的平均值為 807.14（基於全部 14 筆資料，有效值計數為 14，無缺失值）。此結果由實際資料計算得出，符合統計運算條件。
+T02,enhanced,completed,1,1,1,1,1,1,4,14.994,1,"所有訂單的總營收為 11,300。此結果基於「Revenue」欄位的累加，且資料筆數為 14，無缺失值，計算條件符合要求。"
+T02,baseline,completed,1,1,1,1,1,1,3,12.5136,0,"所有訂單的總營收為 11,300。此結果基於「Revenue」欄位的累加，且資料筆數為 14，無缺失值，計算條件符合問題需求。"
+T03,baseline,completed,1,1,1,1,1,1,3,12.4261,0,根據資料分析，Revenue 欄位的最高單筆數值為 2000。此結果來自對「Revenue」欄位執行最大值（max）統計運算，且所有 14 筆資料皆有效，無缺失值。
+T03,enhanced,completed,1,1,1,1,1,1,4,23.0511,1,根據資料，Revenue 欄位的最高單筆數值為 2000。此結果來自對原始資料集（source_id: dataset）中 Revenue 欄位執行最大值統計運算，且所有 14 筆資料皆有效，無缺失值。
+T04,enhanced,completed,1,3,3,3,1,1,4,25.9992,1,"根據資料，每個 Category 的總營收如下：
+
+- Food: 2000  
+- Home: 3300  
+- Tech: 6000  
+
+此結果來自對「Category」欄位分組，並對「Revenue」欄位計算總和（sum），結果儲存在 `result_001` 中，且已驗證樣本值與實際資料一致。"
+T04,baseline,completed,1,3,3,3,1,1,3,20.1643,0,"根據資料分析結果，每個 Category 的總營收如下：
+
+- Food：2000  
+- Home：3300  
+- Tech：6000  
+
+此結果來自對「Category」欄位分組，並對「Revenue」欄位計算總和（sum）的聚合操作，結果欄位為「Revenue_sum」。所有數值均依據實際資料計算，未進行推測或外推。"
+T05,baseline,completed,0,0,0,2,4,2,6,44.9379,0,"抱歉，執行過程中出現錯誤。雖然已確認 `group_and_aggregate` 正確回傳了 `Revenue_sum` 欄位，但 `sort_and_rank` 仍無法找到該欄位，可能因資料處理流程異常或結果欄位名稱未正確傳遞。  
+
+為確保結果正確，我將重新確認資料結構與欄位名稱，並驗證是否為 `Revenue` 或其他變數。請確認：  
+- 您是否意指「總營收」為 `Revenue` 欄位的總和？  
+- 是否有其他欄位（如 `Quantity`）可能與營收相關？  
+
+請確認您的問題中「總營收」是否確實指 `Revenue` 欄位，或需進一步釐清計算邏輯。"
+T05,enhanced,completed,1,2,2,2,2,2,5,27.3727,1,"總營收最高的兩個商品類別，依營收由高到低為：
+
+1. Tech：6000  
+2. Home：3300"
+T06,enhanced,completed,1,1,1,1,3,3,6,44.9239,1,"Tech 類別在 North 地區的總營收為 2800。  
+
+計算條件：  
+- 先篩選 Region 為 'North' 的記錄（來源：dataset → result_001）。  
+- 再從結果中篩選 Category 為 'Tech' 的記錄（來源：result_001 → result_002）。  
+- 對符合條件的記錄，計算 Revenue 欄位的總和（來源：result_002）。  
+所有運算均基於實際工具結果，未自行推測或編造數值。"
+T06,baseline,completed,1,1,1,1,3,3,5,28.129,0,Tech 類別在 North 地區的總營收為 2800。此計算基於篩選出 Category 為 'Tech' 且 Region 為 'North' 的記錄，並對其 Revenue 欄位進行總和計算。所有運算均依據實際資料結果，符合資料 schema 與欄位名稱規則。
+T07,baseline,completed,0,0,0,2,4,2,6,48.3378,0,"抱歉，我在處理資料時遇到錯誤。雖然已正確執行分組與聚合，但後續排序時無法找到「Revenue_sum」欄位，這可能表示資料結構或結果處理有誤。  
+
+根據 Schema，「Revenue」欄位為整數型態，且「Category」為分類欄位，理論上可計算總營收。然而，工具回傳的結果欄位名稱未正確傳遞至後續操作，導致欄位不存在錯誤。  
+
+我必須確認：  
+1. 聚合操作是否正確產生了「Revenue_sum」欄位？  
+2. 是否需要調整聚合操作的欄位或邏輯？  
+
+請確認「Revenue」欄位是否為正確的營收欄位，或是否有其他欄位應被視為營收。若需進一步協助，請提供更詳細的說明或確認欄位名稱。"
+T07,enhanced,completed,1,2,2,2,5,5,8,62.0721,1,"總營收最高的商品類別是 **Tech**，其總營收為 **6000**。  
+在該類別中，營收最高的地區是 **North**，其總營收為 **2800**。"
+T08,enhanced,completed,0,1,1,2,4,4,7,47.5468,1,總營收最低的商品類別是「Food」，其總營收為 2000。在該類別中，營收最高的地區是「North」，其營收金額為 500。
+T08,baseline,completed,0,0,0,2,4,2,6,40.9536,0,"抱歉，我在處理資料時遇到錯誤。雖然已確認「Revenue_sum」欄位在群組彙總後產生，但後續排序工具無法找到該欄位，可能因資料處理流程異常或結果結構問題導致。  
+
+根據目前資料摘要，我無法確認「Revenue_sum」欄位是否正確建立或可被後續工具讀取。請確認：  
+1. 您是否意指「總營收最低的類別」？  
+2. 您是否確認「Category」欄位的分類（如 Food、Home、Tech）與樣本一致？  
+
+我將暫停進一步操作，並請求確認問題細節或重新提供資料結構。"
+T09,baseline,completed,0,0,0,3,4,2,6,44.209,0,"抱歉，執行過程中出現錯誤。雖然已確認 `group_and_aggregate` 正確回傳了 `Revenue_sum` 欄位，但 `sort_and_rank` 未能找到該欄位，可能因資料處理或結果引用錯誤導致。  
+
+請確認：  
+1. `group_and_aggregate` 的結果欄位是否正確命名為 `Revenue_sum`？  
+2. 是否需透過 `result_id` 明確指定來源？  
+
+目前資料摘要僅顯示樣本，無法確認實際最大值。建議您確認資料來源或提供進一步資訊以進行正確分析。"
+T09,enhanced,unverified,0,0,0,3,8,5,15,142.2677,3,分析未通過驗證：平均營收與總銷量的計算依賴於原始資料中的「Revenue」與「Quantity」欄位，但工具執行時因欄位不存在而失敗，需修正資料來源或確認欄位名稱。
+T10,enhanced,unverified,0,0,0,2,2,0,9,101.8893,3,分析未通過驗證：現有工具無法對 float64 欄位使用 'null' 字串進行篩選，需修正篩選邏輯為支援數值型欄位的 null 處理，或提供替代方案如假設缺失值為 0。
+T10,baseline,completed,1,2,2,2,2,2,3,19.3119,0,有效營收的平均值為 850.0，有效資料筆數為 2。此結果基於 Revenue 欄位中非 null 值的計算，且與資料摘要一致。

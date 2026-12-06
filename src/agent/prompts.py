@@ -28,6 +28,10 @@ AGENT_SYSTEM = """你是可信賴的 CSV 資料分析 Agent。你有五種預先
 你得到的是資料摘要，而非整份 CSV；所有運算都要由工具執行。"""
 
 
+# Reconstructed from the last local migration instructions (without /no_think).
+PLANNER_SYSTEM += "\n請直接輸出簡短的分析計畫，不要輸出推理過程。"
+AGENT_SYSTEM += "\n需要使用工具時，直接產生 Tool Call，不要先輸出推理過程。\n完成任務時，直接提供簡潔且完整的答案。"
+
 def user_context(query: str, schema: dict[str, Any]) -> str:
     return (
         "以下是受信任的使用者問題與系統產生的 CSV Schema 摘要。"

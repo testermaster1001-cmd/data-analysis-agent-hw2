@@ -19,6 +19,7 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument("--question", help="自然語言分析問題（--inspect-only 時可省略）")
     parser.add_argument("--inspect-only", action="store_true", help="離線讀取 CSV Schema，不呼叫 LLM")
     parser.add_argument("--trace-file", type=Path, help="將執行過程寫入本機 JSON 檔（包含分析資料摘要）")
+    parser.add_argument("--mode", choices=("baseline", "enhanced"), default="baseline")
     return parser
 
 
@@ -51,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
 
         config = AppConfig.from_env()
         graph = build_graph(
-            create_llm(config), store, max_tool_calls=config.max_tool_calls,
+            create_llm(config), store, max_tool_calls=config.max_tool_calls, mode=args.mode,
             retry_policy=RetryPolicy(
                 max_retries=config.llm_max_retries,
                 base_delay_seconds=config.llm_retry_base_seconds,
@@ -74,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
         tool_seconds = sum(e.get("elapsed_seconds", 0.0)
                            for e in trace if e.get("event") == "observation")
         print(f"LLM 請求次數：{len(llm_calls)}（其中重試 {retry_count} 次）")
+        if args.mode == "enhanced":
+            print(f"反思檢查：{result.get('reflection_rounds', 0)} 次")
         print(f"LLM 等待：{llm_seconds:.2f} 秒；工具執行：{tool_seconds:.4f} 秒")
         errors = [e for e in trace if e.get("event") == "error"]
         if errors:
@@ -87,6 +90,16 @@ def main(argv: list[str] | None = None) -> int:
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                 "provider": config.provider,
                 "model": config.model,
+                "ollama_base_url": config.base_url,
+                "num_ctx": config.num_ctx,
+                "temperature": 0,
+                "reasoning_requested": None,
+                "num_predict": 512,
+                "max_tool_calls": config.max_tool_calls,
+                "llm_timeout_seconds": config.llm_timeout_seconds,
+                "llm_max_retries": config.llm_max_retries,
+                "experiment_mode": args.mode,
+                "reflection_rounds": result.get("reflection_rounds", 0),
                 "dataset_filename": Path(args.csv).name,
                 "question": args.question,
                 "schema": store.schema(),
@@ -124,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
         # Fail closed: avoid dumping SDK internals / accidental credentials in a traceback.
         print(
             f"執行失敗 [{type(exc).__name__}]：請檢查 README 中的套件版本、"
-            "模型設定、API 配額與執行環境。",
+            "模型設定、Ollama 連線與執行環境。",
             file=sys.stderr,
         )
         return 1

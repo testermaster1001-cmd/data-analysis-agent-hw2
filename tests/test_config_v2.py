@@ -9,16 +9,14 @@ from src.config import AppConfig
     ("LLM_TIMEOUT_SECONDS", "not-a-number"),
 ])
 def test_rejects_invalid_retry_env(monkeypatch, key, value):
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setenv("GOOGLE_API_KEY", "TEST-KEY")
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
     monkeypatch.setenv(key, value)
     with pytest.raises(ValueError):
         AppConfig.from_env()
 
 
 def test_accepts_valid_retry_configuration(monkeypatch):
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setenv("GOOGLE_API_KEY", "TEST-KEY")
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
     monkeypatch.setenv("LLM_MAX_RETRIES", "2")
     monkeypatch.setenv("LLM_RETRY_BASE_SECONDS", "2.0")
     config = AppConfig.from_env()

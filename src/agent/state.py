@@ -20,3 +20,5 @@ class AgentState(TypedDict, total=False):
     answer: str
     status: str
     error: str
+
+    reflection_rounds: int

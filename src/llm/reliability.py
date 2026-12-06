@@ -118,7 +118,7 @@ def invoke_with_retry(
     exception is captured into safe metadata; the full exception is discarded.
     """
     retry_policy = policy or RetryPolicy()
-    if stage not in {"planner", "decision"}:
+    if stage not in {"planner", "decision", "reflection"}:
         raise ValueError("Unknown LLM call stage")
     events: list[dict[str, Any]] = []
     for attempt in range(1, retry_policy.max_retries + 2):

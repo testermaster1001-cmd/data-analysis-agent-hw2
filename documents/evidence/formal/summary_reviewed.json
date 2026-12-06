@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "cases": 10,
+    "tool_success_pct": 68.0,
+    "average_latency_s": 29.175,
+    "measured_latency_cases": 10,
+    "average_llm_calls": 4.4,
+    "task_success_pct": 60.0,
+    "numerical_accuracy_pct": 50.0,
+    "completeness_pct": 50.0
+  },
+  "enhanced": {
+    "cases": 10,
+    "tool_success_pct": 82.14,
+    "average_latency_s": 50.438,
+    "measured_latency_cases": 10,
+    "average_llm_calls": 6.6,
+    "task_success_pct": 70.0,
+    "numerical_accuracy_pct": 66.67,
+    "completeness_pct": 66.67
+  }
+}

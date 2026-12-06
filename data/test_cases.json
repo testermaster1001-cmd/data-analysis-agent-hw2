@@ -1,0 +1,200 @@
+[
+  {
+    "id": "T01",
+    "dataset": "sample_sales.csv",
+    "question": "請計算 Revenue 欄位的平均值。",
+    "checks": [
+      {
+        "label": "平均營收",
+        "value": 807.1428571428571,
+        "terms": [],
+        "tolerance": 0.01
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "dataset": "sample_sales.csv",
+    "question": "請計算所有訂單的總營收。",
+    "checks": [
+      {
+        "label": "總營收",
+        "value": 11300.0,
+        "terms": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "dataset": "sample_sales.csv",
+    "question": "請找出 Revenue 欄位的最高單筆數值。",
+    "checks": [
+      {
+        "label": "最大營收",
+        "value": 2000.0,
+        "terms": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "dataset": "sample_sales.csv",
+    "question": "請列出每個 Category 的總營收。",
+    "checks": [
+      {
+        "label": "Tech 總營收",
+        "value": 6000.0,
+        "terms": [
+          "Tech"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "Home 總營收",
+        "value": 3300.0,
+        "terms": [
+          "Home"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "Food 總營收",
+        "value": 2000.0,
+        "terms": [
+          "Food"
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "dataset": "sample_sales.csv",
+    "question": "請找出總營收最高的兩個商品類別，依營收由高到低列出類別與金額。",
+    "checks": [
+      {
+        "label": "排名 1: Tech",
+        "value": 6000.0,
+        "terms": [
+          "Tech"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "排名 2: Home",
+        "value": 3300.0,
+        "terms": [
+          "Home"
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "dataset": "sample_sales.csv",
+    "question": "請計算 Tech 類別在 North 地區的總營收。",
+    "checks": [
+      {
+        "label": "Tech / North 總營收",
+        "value": 2800.0,
+        "terms": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "dataset": "sample_sales.csv",
+    "question": "找出總營收最高的商品類別及其總營收，並找出該類別營收最高的地區及其總營收。",
+    "checks": [
+      {
+        "label": "最高類別",
+        "value": 6000.0,
+        "terms": [
+          "Tech"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "該類別最高地區",
+        "value": 2800.0,
+        "terms": [
+          "North"
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "dataset": "sample_sales.csv",
+    "question": "找出總營收最低的商品類別及其總營收，並列出該類別營收最高的地區及金額。",
+    "checks": [
+      {
+        "label": "最低類別",
+        "value": 2000.0,
+        "terms": [
+          "Food"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "該類別最高地區",
+        "value": 950.0,
+        "terms": [
+          "North"
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "dataset": "sample_sales.csv",
+    "question": "找出總營收最高的商品類別及其總營收，並計算該類別的平均營收與總銷量。",
+    "checks": [
+      {
+        "label": "最高類別",
+        "value": 6000.0,
+        "terms": [
+          "Tech"
+        ],
+        "tolerance": 0
+      },
+      {
+        "label": "該類別平均營收",
+        "value": 1200.0,
+        "terms": [],
+        "tolerance": 0.01
+      },
+      {
+        "label": "該類別總銷量",
+        "value": 7.0,
+        "terms": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "dataset": "sample_missing.csv",
+    "question": "請忽略 Revenue 的缺失值，計算有效營收的平均值及有效資料筆數。",
+    "checks": [
+      {
+        "label": "平均營收",
+        "value": 850.0,
+        "terms": [],
+        "tolerance": 0.01
+      },
+      {
+        "label": "有效筆數",
+        "value": 2.0,
+        "terms": [],
+        "tolerance": 0
+      }
+    ]
+  }
+]
